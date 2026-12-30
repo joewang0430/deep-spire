@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF1C4"/>
+      <stop offset="1" stop-color="#DDAE55"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C4943F"/>
+      <stop offset="1" stop-color="#86601F"/>
+    </linearGradient>
+  </defs>
+  <!-- the spire: one lit face, one shaded face -->
+  <path d="M48 3 L48 62 L27 50 Z" fill="url(#shade)"/>
+  <path d="M48 3 L69 50 L48 62 Z" fill="url(#lit)"/>
+  <!-- the depth below it: two chevrons fading out -->
+  <path d="M17 60 L48 78 L79 60" fill="none" stroke="#DDAE55" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M27 77 L48 89 L69 77" fill="none" stroke="#DDAE55" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+</svg>

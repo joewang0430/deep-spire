@@ -1,0 +1,17 @@
+; Deep Spire resource pack project.
+; Open this folder with the MegaDot editor (the STS2 build of Godot 4.5.1) to edit the UI.
+; Everything under DeepSpire/ is exported into DeepSpire.pck and appears in the game as res://DeepSpire/...
+
+config_version=5
+
+[application]
+
+config/name="Deep Spire Pack"
+config/features=PackedStringArray("4.5", "Forward Plus")
+
+[display]
+
+; same base size as the game, so the preview in the editor matches what the game shows
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"

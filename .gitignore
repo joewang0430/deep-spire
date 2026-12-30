@@ -1,0 +1,21 @@
+# local only: decompiled game code, third-party host, shelved Steam edition
+reference/
+host/
+steam/
+
+# build output
+bin/
+obj/
+dist/
+.godot/
+
+# editor and tool folders
+.vs/
+.vscode/
+.idea/
+*.user
+.claude/
+
+# run output: logs and combat recordings
+*.log
+*.mcr

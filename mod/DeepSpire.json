@@ -1,0 +1,11 @@
+{
+  "id": "DeepSpire",
+  "name": "Deep Spire",
+  "author": "unlightedjoe",
+  "version": "0.0.1",
+  "has_dll": true,
+  "has_pck": true,
+  "dependencies": [],
+  "affects_gameplay": false,
+  "min_game_version": "0.115.0"
+}

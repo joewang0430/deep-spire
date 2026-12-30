@@ -1,0 +1,224 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Theme" path="res://DeepSpire/ui/theme.tres" id="1_theme"]
+[ext_resource type="Texture2D" path="res://DeepSpire/ui/logo.svg" id="2_logo"]
+[ext_resource type="Texture2D" path="res://DeepSpire/ui/chevron.svg" id="3_chevron"]
+
+[node name="DeepSpireHud" type="CanvasLayer"]
+layer = 90
+
+[node name="Screen" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 168
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Panel" type="PanelContainer" parent="Screen"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_filter = 2
+theme_type_variation = &"HudPanel"
+
+[node name="Rows" type="VBoxContainer" parent="Screen/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="PanelContainer" parent="Screen/Panel/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudHeader"
+
+[node name="Row" type="HBoxContainer" parent="Screen/Panel/Rows/Header"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Logo" type="TextureRect" parent="Screen/Panel/Rows/Header/Row"]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Screen/Panel/Rows/Header/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudTitle"
+text = "Deep Spire"
+
+[node name="Gap" type="Control" parent="Screen/Panel/Rows/Header/Row"]
+custom_minimum_size = Vector2(14, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Dot" type="Panel" parent="Screen/Panel/Rows/Header/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_type_variation = &"HudDot"
+
+[node name="Status" type="Label" parent="Screen/Panel/Rows/Header/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudStatus"
+text = "Waiting"
+
+[node name="ChevronBox" type="Control" parent="Screen/Panel/Rows/Header/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Chevron" type="TextureRect" parent="Screen/Panel/Rows/Header/Row/ChevronBox"]
+unique_name_in_owner = true
+modulate = Color(0.74, 0.77, 0.84, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(9, 9)
+mouse_filter = 2
+texture = ExtResource("3_chevron")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BodyClip" type="Control" parent="Screen/Panel/Rows"]
+unique_name_in_owner = true
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Body" type="VBoxContainer" parent="Screen/Panel/Rows/BodyClip"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Divider" type="ColorRect" parent="Screen/Panel/Rows/BodyClip/Body"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.83, 0.68, 0.38, 0.28)
+
+[node name="Pad" type="MarginContainer" parent="Screen/Panel/Rows/BodyClip/Body"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"HudBody"
+
+[node name="Sections" type="VBoxContainer" parent="Screen/Panel/Rows/BodyClip/Body/Pad"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Stats" type="HBoxContainer" parent="Screen/Panel/Rows/BodyClip/Body/Pad/Sections"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Result" type="PanelContainer" parent="Screen/Panel/Rows/BodyClip/Body/Pad/Sections/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_type_variation = &"HudTile"
+
+[node name="Col" type="VBoxContainer" parent="Screen/Panel/Rows/BodyClip/Body/Pad/Sections/Stats/Result"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -2
+
+[node name="ResultValue" type="Label" parent="Screen/Panel/Rows/BodyClip/Body/Pad/Sections/Stats/Result/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudStatValue"
+text = "—"
+
+[node name="ResultCaption" type="Label" parent="Screen/Panel/Rows/BodyClip/Body/Pad/Sections/Stats/Result/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudStatCaption"
+text = "Result"
+
+[node name="HpLost" type="PanelContainer" parent="Screen/Panel/Rows/BodyClip/Body/Pad/Sections/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_type_variation = &"HudTile"
+
+[node name="Col" type="VBoxContainer" parent="Screen/Panel/Rows/BodyClip/Body/Pad/Sections/Stats/HpLost"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -2
+
+[node name="HpLostValue" type="Label" parent="Screen/Panel/Rows/BodyClip/Body/Pad/Sections/Stats/HpLost/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudStatValue"
+text = "—"
+
+[node name="HpLostCaption" type="Label" parent="Screen/Panel/Rows/BodyClip/Body/Pad/Sections/Stats/HpLost/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudStatCaption"
+text = "HP lost"
+
+[node name="Searched" type="PanelContainer" parent="Screen/Panel/Rows/BodyClip/Body/Pad/Sections/Stats"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_type_variation = &"HudTile"
+
+[node name="Col" type="VBoxContainer" parent="Screen/Panel/Rows/BodyClip/Body/Pad/Sections/Stats/Searched"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -2
+
+[node name="SearchedValue" type="Label" parent="Screen/Panel/Rows/BodyClip/Body/Pad/Sections/Stats/Searched/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudStatValue"
+text = "—"
+
+[node name="SearchedCaption" type="Label" parent="Screen/Panel/Rows/BodyClip/Body/Pad/Sections/Stats/Searched/Col"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudStatCaption"
+text = "Searched"
+
+[node name="Route" type="VBoxContainer" parent="Screen/Panel/Rows/BodyClip/Body/Pad/Sections"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="RouteTitle" type="Label" parent="Screen/Panel/Rows/BodyClip/Body/Pad/Sections/Route"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudSection"
+text = "Best line"
+
+[node name="RouteHint" type="Label" parent="Screen/Panel/Rows/BodyClip/Body/Pad/Sections/Route"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"HudHint"
+text = "Solver not connected yet"

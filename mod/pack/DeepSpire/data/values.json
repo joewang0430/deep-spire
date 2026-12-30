@@ -1,0 +1,45 @@
+{
+  "_about": "What things are worth at the end of a fight, in hit points. Score of a won fight = hit points left + potions still held + permanent gains made in the fight.",
+
+  "max_hp": 0.5,
+  "_max_hp": "per point of maximum hit points gained (or lost) in the fight, e.g. Feed",
+
+  "gold": 0.02,
+  "_gold": "per gold gained (or lost) in the fight, e.g. Hand of Greed; also gold rewards added to the room",
+
+  "extra_reward": {
+    "_about": "per extra reward added to the room during the fight, by the game's reward class; e.g. The Hunt adds a CardReward",
+    "CardReward": 0.5,
+    "SpecialCardReward": 0.5,
+    "CardRemovalReward": 0.5,
+    "CardUpgradeReward": 0.5,
+    "PotionReward": 0.5,
+    "RelicReward": 1.0,
+    "default": 0.5
+  },
+
+  "deck_card_growth": {
+    "_about": "per point a card in the deck has permanently grown by: CARD_ID.Property of the game's card class",
+    "GENETIC_ALGORITHM.IncreasedBlock": 0.1,
+    "THE_SCYTHE.IncreasedDamage": 0.1,
+    "SHOW_OFF.IncreasedAim": 0.1
+  },
+
+  "potion_by_rarity": {
+    "_about": "a potion that has no entry of its own under potions",
+    "Common": 3,
+    "Uncommon": 4,
+    "Rare": 6,
+    "Event": 4,
+    "Token": 1,
+    "None": 0
+  },
+
+  "potions": {
+    "_about": "a potion's own value: a number, or hp plus max_hp_share x the holder's maximum hit points. A healing potion is worth what it would heal, so the search drinks it only when that changes the result of the fight.",
+    "BLOOD_POTION": { "max_hp_share": 0.2 },
+    "FAIRY_IN_A_BOTTLE": { "max_hp_share": 0.3 },
+    "AMBERGRIS": { "hp": 5, "max_hp_share": 0.5 },
+    "FRUIT_JUICE": 7.5
+  }
+}
